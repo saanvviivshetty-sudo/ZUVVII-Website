@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZUVVII — Creative Intelligence Studio</title>
+<meta name="description" content="ZUVVII is an independent creative intelligence studio turning research, trends and consumer insight into creative direction for beauty and D2C brands.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#11111A;--bg2:#191923;--v:#9274FF;--l:#C7FF63;--mist:#E8E7F0;--grey:#343443;--pink:#FF7C9B;--hf:'Space Grotesk',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--mist);font:400 17px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--l);outline-offset:3px}
+h1,h2,h3{font-family:var(--hf);line-height:.98;letter-spacing:-.03em;font-weight:700}
+h1{font-size:clamp(3rem,10vw,8.5rem)}
+h2{font-size:clamp(2rem,5.5vw,4.4rem);max-width:15ch}
+h3{font-size:1.5rem;letter-spacing:-.01em;line-height:1.15}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--l)}
+p{max-width:62ch}
+.w{width:min(1180px,90vw);margin:auto}
+section,.pg>header{padding:clamp(4rem,10vw,8rem) 0}
+.lead{font-size:1.2rem;color:#c9c8d6;margin-top:1.4rem}
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,94vw);display:flex;align-items:center;gap:1.2rem;padding:.65rem 1rem .65rem 1.2rem;background:rgba(25,25,35,.78);backdrop-filter:blur(14px);border:1px solid var(--grey);border-radius:14px}
+.logo{font:700 1.25rem var(--hf);letter-spacing:.14em;margin-right:auto}
+.logo i{color:var(--l);font-style:normal}
+nav ul{display:flex;gap:.3rem;list-style:none;padding:0}
+nav ul a{display:block;padding:.4rem .75rem;border-radius:8px;font:.72rem var(--mono);letter-spacing:.1em;transition:.2s}
+nav ul a:hover{background:var(--grey)}
+nav ul a.on{background:var(--v);color:#fff}
+.stat{font:.65rem var(--mono);color:var(--l);display:flex;gap:.45rem;align-items:center;white-space:nowrap}
+.stat:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--l);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.burger{display:none;background:none;border:1px solid var(--grey);color:var(--mist);border-radius:8px;padding:.4rem .7rem;font:.72rem var(--mono);cursor:pointer}
+@media(max-width:900px){.stat{display:none}.burger{display:block}nav ul{display:none;position:absolute;top:110%;left:0;right:0;flex-direction:column;background:var(--bg2);border:1px solid var(--grey);border-radius:14px;padding:.6rem}nav ul.open{display:flex}}
+/* buttons */
+.btn{display:inline-block;padding:.95rem 1.6rem;border-radius:999px;font:700 .8rem var(--hf);letter-spacing:.12em;cursor:pointer;border:1px solid var(--mist);background:none;color:var(--mist);transition:background .2s,color .2s,transform .15s}
+.btn.p{background:var(--l);color:var(--bg);border-color:var(--l)}
+.btn:hover{background:var(--v);border-color:var(--v);color:#fff}
+.row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+/* hero */
+.hero{min-height:100vh;display:grid;align-items:center;position:relative;overflow:hidden;padding:7rem 0 4rem}
+#portal{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:min(780px,95vw);aspect-ratio:1;pointer-events:none}
+.hero .w{position:relative;z-index:2}
+.hero h1{max-width:9ch;text-shadow:0 0 40px var(--bg)}
+.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--l),transparent);opacity:.35;animation:scan 7s linear infinite;z-index:1}
+@keyframes scan{from{top:0}to{top:100%}}
+.tags{position:absolute;bottom:2rem;left:5vw;right:5vw;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;z-index:2;color:#8d8ca3}
+.tags span{font:.68rem var(--mono)}
+/* intro */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.intro .big{font:500 clamp(1.6rem,3vw,2.4rem)/1.25 var(--hf);color:var(--mist)}
+@media(max-width:800px){.intro{grid-template-columns:1fr;gap:2rem}}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--grey);border-radius:18px;overflow:hidden;margin-top:3rem}
+.pil{padding:2rem 1.5rem 2.2rem;min-height:340px;background:var(--bg2);border-right:1px solid var(--grey);position:relative;transition:background .35s,color .35s,flex .3s;display:flex;flex-direction:column;gap:1rem;overflow:hidden}
+.pil:last-child{border:0}
+.pil svg{width:84px;height:84px;margin-top:auto;stroke:var(--v);fill:none;stroke-width:1.5;transition:.4s}
+.pil p{font-size:.95rem;color:#b9b8c8}
+.pil:hover,.pil:focus-visible{background:var(--v);color:#fff}
+.pil:hover p{color:#fff}.pil:hover svg{stroke:var(--l);transform:rotate(90deg) scale(1.15)}.pil:hover .mono{color:var(--l)}
+.pil:nth-child(2):hover{background:var(--pink);color:var(--bg)}.pil:nth-child(2):hover p{color:var(--bg)}.pil:nth-child(2):hover svg{stroke:var(--bg)}.pil:nth-child(2):hover .mono{color:var(--bg)}
+.pil:nth-child(3):hover{background:var(--l);color:var(--bg)}.pil:nth-child(3):hover p{color:var(--bg)}.pil:nth-child(3):hover svg{stroke:var(--bg)}.pil:nth-child(3):hover .mono{color:var(--bg)}
+@media(max-width:900px){.pillars{grid-template-columns:1fr 1fr}.pil{min-height:260px}}
+@media(max-width:520px){.pillars{grid-template-columns:1fr}}
+/* services */
+.light{background:var(--mist);color:var(--bg)}
+.light .lead,.light p{color:#3a3a4a}
+.light .mono{color:#5a3fd0}
+.svc{display:grid;grid-template-columns:70px 1fr 2fr auto;gap:1.5rem;align-items:baseline;padding:1.6rem 0;border-top:1px solid #11111a40;transition:padding .25s,background .25s}
+.svc:last-child{border-bottom:1px solid #11111a40}
+.svc:hover{padding-left:1rem;background:#9274ff22}
+.svc h3{font-size:clamp(1.4rem,2.6vw,2.1rem)}
+@media(max-width:800px){.svc{grid-template-columns:1fr;gap:.4rem}}
+/* work */
+.work{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.2rem;margin-top:3rem}
+.card{background:var(--bg2);border:1px solid var(--grey);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s;transform-style:preserve-3d}
+.card:hover{border-color:var(--l)}
+.card .th{aspect-ratio:4/3;background:var(--bg);position:relative}
+.card .th svg{width:100%;height:100%;display:block}
+.card .b{padding:1.4rem;display:grid;gap:.6rem}
+.card p{font-size:.95rem;color:#b9b8c8}
+.work.big{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.work .card:first-child{grid-row:span 1}
+@media(max-width:860px){.work{grid-template-columns:1fr}}
+.badge{display:inline-block;border:1px dashed var(--pink);color:var(--pink);font:.66rem var(--mono);padding:.15rem .5rem;border-radius:6px;width:fit-content}
+/* closing */
+.close{text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 120%,#9274ff55,transparent 60%)}
+.close h2{margin:0 auto 1rem;max-width:12ch}.close p{margin:auto}.close .row{justify-content:center}
+footer{border-top:1px solid var(--grey);padding:2rem 0;font:.72rem var(--mono);color:#8d8ca3}
+footer .w{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+/* inner */
+.pg>header{padding-top:10rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.steps{counter-reset:s;display:grid;gap:0;margin-top:2rem}
+.step{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--grey)}
+.step b{font:700 3rem var(--hf);color:var(--v);line-height:1}
+.op{display:grid;grid-template-columns:1fr 2fr;gap:3rem;padding:3rem 0;border-top:1px solid var(--grey)}
+.op dl{display:grid;gap:1.2rem}
+.op dt{font:.7rem var(--mono);color:var(--l);margin-bottom:.2rem}
+.op dd{margin:0;color:#c9c8d6}
+@media(max-width:800px){.op{grid-template-columns:1fr;gap:1rem}}
+.case h4{font:.74rem var(--mono);color:var(--l);margin:2.2rem 0 .5rem;letter-spacing:.08em}
+.case p{font-size:1.1rem}
+.back{font:.75rem var(--mono);color:var(--l)}
+/* form */
+form{display:grid;gap:1.2rem;max-width:640px;margin-top:2rem}
+label{display:grid;gap:.4rem;font:.72rem var(--mono);letter-spacing:.06em}
+input,select,textarea{background:var(--bg2);border:1px solid var(--grey);color:var(--mist);padding:.9rem 1rem;border-radius:10px;font:inherit;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--v);outline:2px solid var(--v)}
+.note{font:.72rem var(--mono);color:var(--pink);margin-top:1.5rem}
+/* boot + transitions */
+#boot{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center;transition:opacity .5s}
+#boot pre{font:.9rem/2 var(--mono);color:var(--l);min-height:7rem}
+#boot button{margin-top:1.5rem;font:.7rem var(--mono);background:none;border:1px solid var(--grey);color:var(--mist);padding:.4rem .9rem;border-radius:8px;cursor:pointer}
+.pg{animation:in .5s}
+@keyframes in{from{opacity:0;filter:blur(6px) hue-rotate(40deg);transform:translateX(6px)}}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.v{opacity:1;transform:none}
+#cur{position:fixed;width:14px;height:14px;border:1.5px solid var(--l);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;display:none}
+#cur.h{width:44px;height:44px;background:#c7ff6322}
+@media(hover:hover) and (pointer:fine){#cur{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#cur{display:none!important}}
+</style>
+</head>
+<body>
+<div id="boot" role="dialog" aria-label="Loading"><div><pre id="bt"></pre><button id="skip">SKIP</button></div></div>
+<div id="cur"></div>
+<nav aria-label="Main">
+  <a class="logo" href="#home" aria-label="ZUVVII home">ZUV<i>V</i>II</a>
+  <ul id="menu">
+    <li><a href="#home" data-p="home">HOME</a></li>
+    <li><a href="#studio" data-p="studio">THE STUDIO</a></li>
+    <li><a href="#operations" data-p="operations">OPERATIONS</a></li>
+    <li><a href="#archive" data-p="archive">ARCHIVE</a></li>
+    <li><a href="#contact" data-p="contact">CONTACT</a></li>
+  </ul>
+  <span class="stat">NETWORK STATUS: ONLINE</span>
+  <button class="burger" id="bg" aria-expanded="false" aria-controls="menu">MENU</button>
+</nav>
+<main id="app"></main>
+<footer><div class="w"><span>ZUVVII — Creative Intelligence Studio</span><span>WE OBSERVE. WE DECODE. WE CREATE.</span><a href="#contact">hello@zuvvii.com (placeholder)</a></div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- DATA ---------- */
+const PILLARS=[
+ ['01','DISCOVER','Emerging trends, cultural signals and consumer interests.','<path d="M42 8 76 42 42 76 8 42Z"/><circle cx="42" cy="42" r="12"/>'],
+ ['02','DECODE','Market intelligence, competitor analysis and audience understanding.','<rect x="10" y="10" width="64" height="64"/><path d="M10 42h64M42 10v64"/>'],
+ ['03','IMAGINE','Creative opportunities, campaign directions and original concepts.','<circle cx="30" cy="42" r="22"/><circle cx="54" cy="42" r="22"/>'],
+ ['04','CREATE','Research-backed creative ideas and brand experiences.','<path d="M42 6 74 24v36L42 78 10 60V24Z"/><path d="M42 42 74 24M42 42 10 24M42 42v36"/>']];
+const SVC=[
+ ['Creative Intelligence','Research, competitor analysis and trend discovery, joined into one clear picture of where a brand stands.','operations'],
+ ['Consumer & Market Research','What your audience wants, talks about and chooses, and why.','operations'],
+ ['Trend Intelligence','Which trends matter for your brand, and how they could shape what you do next.','operations'],
+ ['Creative Strategy & Campaign Concepts','Research turned into content directions, campaign ideas, hooks and storyboards.','operations']];
+const OPS=[
+ ['Creative Intelligence','Market research, competitor analysis, consumer interests and trend discovery, brought together in one study.','Brands often see their market in fragments: a few competitors, a few trends, a gut feeling. Decisions end up resting on partial pictures.','A structured intelligence report: market landscape, competitor positioning, notable gaps and a short list of opportunities.','Clearer priorities and a shared evidence base for creative and brand decisions.'],
+ ['Consumer Insights','Looking at audience motivations, product preferences, emerging interests and the conversations customers are having.','Teams know what they sell but not always why people choose it, or what people would like instead.','An insights summary with audience themes, language patterns and the questions worth testing next.','A better understanding of the people the brand is talking to.'],
+ ['Trend Intelligence','Identifying relevant trends and working out how each could affect a brand.','Trends move quickly and most are noise. It is hard to tell which ones fit a brand and which to ignore.','A curated trend map with a relevance view for your brand, plus suggested ways to respond.','Confidence about which signals to follow, adapt or skip.'],
+ ['Creative Strategy','Translating research into content opportunities, campaign directions, messaging concepts and visual references.','Research often sits in a document while creative work starts from scratch.','A strategy document: content territories, messaging directions, tone and a visual reference board.','A creative direction with a clear line back to the evidence behind it.'],
+ ['Campaign Concepts','Developing original campaign ideas, creative treatments, hooks and storyboards.','A good strategy still needs ideas people want to look at.','Campaign concepts with treatments, hooks and storyboards ready to discuss or develop.','Concrete creative options a brand can react to, refine and produce.']];
+const PROJ=[
+ {id:1,t:'BEAUTY, REIMAGINED',c:'Market intelligence',d:'A market intelligence exploration for a fictional independent skincare brand.',
+  q:'Where could a small independent skincare brand find room to stand out in a crowded market?',
+  bg:'Northlight is an invented skincare brand, created for this exercise. It sells a small range and competes with much larger names.',
+  ob:'In this concept, product claims across the category sound alike, and packaging language leans on the same few words. Smaller brands rarely explain how they make choices.',
+  in:'Plain explanation could be more distinctive than another bold claim. People may trust a brand more when it shows its thinking.',
+  op:'Own the territory of “show your working”: transparent routines, honest expectations and ingredient storytelling.',
+  pr:'A content direction called “The Working Shelf”: short pieces that explain why each product exists, backed by a simple competitor comparison.',
+  g:'<circle cx="200" cy="150" r="70"/><circle cx="200" cy="150" r="40"/><path d="M60 150h280M200 20v260"/>'},
+ {id:2,t:'THE CULTURE SCAN',c:'Trend intelligence',d:'An exploration of emerging consumer and beauty trends.',
+  q:'Which emerging cultural signals could matter to beauty brands over the next year?',
+  bg:'An independent scan, not commissioned by any brand. It shows the method rather than claiming final answers.',
+  ob:'Signals tend to cluster around a few themes: slower routines, skin as a daily practice rather than a fix, and a taste for playful, tactile products. These are illustrative observations that would need validating with fresh data.',
+  in:'The same trend can suit one brand and damage another. Relevance matters more than novelty.',
+  op:'A trend filter that scores each signal against brand values, audience and production reality.',
+  pr:'A trend map with three “act now / watch / skip” calls and a template brands can reuse each quarter.',
+  g:'<path d="M40 230 120 150 170 190 250 90 330 60"/><circle cx="120" cy="150" r="8"/><circle cx="250" cy="90" r="8"/><circle cx="330" cy="60" r="8"/>'},
+ {id:3,t:'CREATIVE POSSIBILITIES',c:'Campaign concepts',d:'A hypothetical campaign concept development project.',
+  q:'How can research become a campaign idea people want to share?',
+  bg:'A hypothetical brief for an invented cosmetics brand. Nothing here was run or measured.',
+  ob:'The strongest ideas in the exercise started from a single human observation, such as the ritual of getting ready, rather than from a product feature.',
+  in:'Small, specific rituals are easier to turn into hooks than abstract benefits.',
+  op:'A campaign built around a shared ritual with a recognisable visual language and an easy participation mechanic.',
+  pr:'Three concept routes with hooks, treatments and rough storyboards, plus a recommendation for which to develop first.',
+  g:'<path d="M200 30 340 110v80L200 270 60 190v-80Z"/><path d="M200 30v240M60 110l280 80M340 110 60 190"/>'}];
+const thumb=(g,i)=>`<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#11111A"/><g fill="none" stroke="${['#9274FF','#C7FF63','#FF7C9B'][i]}" stroke-width="2">${g}</g><g stroke="#343443"><path d="M0 75h400M0 150h400M0 225h400M100 0v300M200 0v300M300 0v300"/></g></svg>`;
+const card=p=>`<a class="card tilt" href="#project-${p.id}"><div class="th">${thumb(p.g,p.id-1)}</div><div class="b"><span class="mono">PROJECT 00${p.id} · ${p.c.toUpperCase()}</span><h3>${p.t}</h3><p>${p.d}</p><span class="badge">INDEPENDENT CONCEPT PROJECT</span><span class="mono">VIEW PROJECT</span></div></a>`;
+
+/* ---------- PAGES ---------- */
+const PAGES={
+home:()=>`<div class="pg">
+<section class="hero"><canvas id="portal" aria-hidden="true"></canvas><div class="scan"></div>
+ <div class="w"><p class="mono">ZUVVII // CREATIVE INTELLIGENCE STUDIO</p><h1>ENTER THE UNEXPECTED.</h1>
+ <p class="lead">We decode culture, discover opportunities and turn intelligence into creative possibilities.</p>
+ <div class="row"><a class="btn p mag" href="#studio">EXPLORE THE STUDIO</a><a class="btn mag" href="#archive">VIEW OUR WORK</a></div></div>
+ <div class="tags"><span>WE OBSERVE. WE DECODE. WE CREATE.</span><span>FOR BEAUTY, SKINCARE &amp; D2C BRANDS</span><span id="coord">X 0.00 / Y 0.00</span></div></section>
+<section><div class="w intro rv"><div><h2>IDEAS DON'T APPEAR OUT OF NOWHERE.</h2></div><div><p class="big">They emerge from patterns, observations, unexpected connections and a willingness to look closer.</p>
+<p class="lead">ZUVVII is an independent studio that works with independent beauty, skincare and emerging cosmetics brands. We study the market and the culture around it, then turn what we find into creative direction. Research and creativity sit in the same room here.</p></div></div></section>
+<section style="background:var(--bg2)"><div class="w"><p class="mono">METHOD</p><h2 class="rv">FOUR PILLARS.</h2>
+<div class="pillars rv">${PILLARS.map(p=>`<div class="pil" tabindex="0"><span class="mono">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p><svg viewBox="0 0 84 84" aria-hidden="true">${p[3]}</svg></div>`).join('')}</div></div></section>
+<section class="light"><div class="w"><h2 class="rv">WHAT WE DO.</h2><div style="margin-top:3rem" class="rv">${SVC.map(s=>`<a class="svc" href="#${s[2]}"><span class="mono">SERVICE</span><h3>${s[0]}</h3><p>${s[1]}</p><span class="mono">DETAILS</span></a>`).join('')}</div></div></section>
+<section><div class="w"><h2 class="rv">SELECTED EXPLORATIONS.</h2><p class="lead">Independent concept projects. They are not client work or commissioned case studies.</p><div class="work rv">${PROJ.map(card).join('')}</div></div></section>
+<section class="close"><div class="w"><h2 class="rv">HAVE AN IDEA?</h2><p class="lead">Let's discover what it could become.</p><div class="row"><a class="btn p mag" href="#contact">INITIATE A PROJECT</a></div></div></section></div>`,
+
+studio:()=>`<div class="pg"><header><div class="w"><p class="mono">THE STUDIO</p><h2 style="max-width:12ch;font-size:clamp(2.4rem,7vw,6rem)">A DIFFERENT WAY OF SEEING THINGS.</h2></div></header>
+<section style="padding-top:0"><div class="w cols"><div><h3>What we believe</h3><p class="lead">Good creative work starts with paying attention. We think brands make better choices when they understand their audience, their competitors and the culture they live in.</p></div>
+<div><h3>Why research and creativity belong together</h3><p class="lead">Research without imagination stays in a slide deck. Imagination without research is guesswork. We keep them connected so every idea has something real behind it.</p></div>
+<div><h3>How we approach challenges</h3><p class="lead">We begin with questions, look closely, and follow what we find. We stay curious and plain-spoken, and we are honest about what the evidence does and does not tell us.</p></div>
+<div><h3>Who we are</h3><p class="lead">ZUVVII is an independent creative studio. We're early in our journey, starting with independent beauty and skincare brands, and growing towards fashion, accessories, wellness and lifestyle.</p></div></div></section>
+<section style="background:var(--bg2)"><div class="w"><h2>THE FOUR-STAGE METHOD.</h2><div class="steps">${PILLARS.map(p=>`<div class="step"><b>${p[0]}</b><div><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`).join('')}</div></div></section>
+<section class="close"><div class="w"><h2>HAVE AN IDEA?</h2><p class="lead">Let's discover what it could become.</p><div class="row"><a class="btn p mag" href="#contact">INITIATE A PROJECT</a></div></div></section></div>`,
+
+operations:()=>`<div class="pg"><header><div class="w"><p class="mono">OPERATIONS</p><h2 style="max-width:12ch;font-size:clamp(2.4rem,7vw,6rem)">WHAT WE ACTUALLY DO.</h2><p class="lead">Five services, used alone or together. We don't promise specific commercial results; we aim to give you clearer evidence and stronger ideas to decide with.</p></div></header>
+<section style="padding-top:0"><div class="w">${OPS.map((o,i)=>`<article class="op"><div><span class="mono">OPERATION 0${i+1}</span><h3 style="font-size:2.2rem;margin-top:.6rem">${o[0]}</h3><p style="margin-top:1rem">${o[1]}</p></div><dl><div><dt>THE PROBLEM IT ADDRESSES</dt><dd>${o[2]}</dd></div><div><dt>WHAT YOU RECEIVE</dt><dd>${o[3]}</dd></div><div><dt>THE OUTCOME IT SUPPORTS</dt><dd>${o[4]}</dd></div></dl></article>`).join('')}
+<div class="row"><a class="btn p mag" href="#contact">DISCUSS A PROJECT</a></div></div></section></div>`,
+
+archive:()=>`<div class="pg"><header><div class="w"><p class="mono">ARCHIVE</p><h2 style="max-width:12ch;font-size:clamp(2.4rem,7vw,6rem)">EXPLORATIONS.</h2><p class="lead">Everything here is an independent concept project made to show how we think. None of it is real client work.</p></div></header><section style="padding-top:0"><div class="w"><div class="work big">${PROJ.map(card).join('')}</div></div></section></div>`,
+
+contact:()=>`<div class="pg"><header><div class="w"><p class="mono">CONTACT</p><h2 style="max-width:14ch;font-size:clamp(2.4rem,7vw,6rem)">LET'S START SOMETHING INTERESTING.</h2><p class="lead">Have a brand, product or idea worth exploring? Tell us what you're working on.</p></div></header>
+<section style="padding-top:0"><div class="w"><form id="f">
+<label>NAME<input name="name" required autocomplete="name"></label>
+<label>WORK EMAIL<input name="email" type="email" required autocomplete="email"></label>
+<label>BRAND / COMPANY<input name="brand" required></label>
+<label>WEBSITE OR SOCIAL PROFILE (OPTIONAL)<input name="site"></label>
+<label>TYPE OF PROJECT<select name="type"><option>Creative Intelligence</option><option>Consumer Insights</option><option>Trend Intelligence</option><option>Creative Strategy</option><option>Campaign Concepts</option><option>Not sure yet</option></select></label>
+<label>PROJECT DESCRIPTION<textarea name="msg" rows="6" required></textarea></label>
+<button class="btn p mag" type="submit">OPEN IN YOUR EMAIL APP</button><p class="mono" id="fs" role="status"></p></form>
+</p></div></section></div>`};
+
+PROJ.forEach(p=>PAGES['project-'+p.id]=()=>`<div class="pg"><header><div class="w case"><a class="back" href="#archive">← BACK TO ARCHIVE</a><p class="mono" style="margin-top:2rem">PROJECT 00${p.id} · ${p.c.toUpperCase()}</p><h2 style="max-width:14ch;font-size:clamp(2.4rem,7vw,6rem)">${p.t}</h2><p style="margin-top:1.2rem"><span class="badge">INDEPENDENT CONCEPT PROJECT. NOT CLIENT WORK.</span></p></div></header>
+<section style="padding-top:0"><div class="w case" style="max-width:760px;margin-left:max(5vw,calc((100vw - 1180px)/2))"><h4>RESEARCH QUESTION</h4><p>${p.q}</p><h4>BACKGROUND</h4><p>${p.bg}</p><h4>OBSERVATIONS</h4><p>${p.ob}</p><h4>INSIGHTS</h4><p>${p.in}</p><h4>CREATIVE OPPORTUNITY</h4><p>${p.op}</p><h4>PROPOSED DIRECTION</h4><p>${p.pr}</p>
+<div class="row"><a class="btn p mag" href="#contact">DISCUSS A PROJECT</a>${PROJ[p.id%3]?`<a class="btn" href="#project-${PROJ[p.id%3].id}">NEXT PROJECT</a>`:''}</div></div></section></div>`);
+
+/* ---------- ROUTER ---------- */
+const TITLES={home:'ZUVVII — Creative Intelligence Studio',studio:'The Studio — ZUVVII',operations:'Operations — ZUVVII',archive:'Archive — ZUVVII',contact:'Contact — ZUVVII'};
+let stopPortal=()=>{};
+function route(){
+  const k=(location.hash||'#home').slice(1),key=PAGES[k]?k:'home';
+  stopPortal();$('#app').innerHTML=PAGES[key]();
+  document.title=TITLES[key]||(key.startsWith('project')?PROJ[key.split('-')[1]-1].t+' — ZUVVII':TITLES.home);
+  const nav=key.startsWith('project')?'archive':key;
+  $$('nav ul a').forEach(a=>{a.classList.toggle('on',a.dataset.p===nav);a.toggleAttribute('aria-current',a.dataset.p===nav)});
+  $('#menu').classList.remove('open');$('#bg').setAttribute('aria-expanded','false');
+  scrollTo(0,0);enhance();if(key==='home')portal();
+}
+addEventListener('hashchange',route);
+
+/* ---------- ENHANCEMENTS ---------- */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});
+function enhance(){
+  $$('.rv').forEach(el=>io.observe(el));
+  if(!reduce){
+    $$('.mag').forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`};b.onmouseleave=()=>b.style.transform=''});
+    $$('.tilt').forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`};c.onmouseleave=()=>c.style.transform=''});
+  }
+  const f=$('#f');
+  if(f)f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+    const body=`Name: ${d.name}\nEmail: ${d.email}\nBrand: ${d.brand}\nWebsite/social: ${d.site||'-'}\nProject type: ${d.type}\n\n${d.msg}`;
+    location.href=`mailto:${MAIL_TO}?subject=${encodeURIComponent('ZUVVII enquiry: '+d.brand)}&body=${encodeURIComponent(body)}`;
+    $('#fs').textContent='Your email app should open with the message ready to send. Nothing is sent until you press send there.'};
+}
+const MAIL_TO='contactzuvvii@gmail.com'; // TODO: replace with your real address
+$('#bg').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#bg').setAttribute('aria-expanded',o)};
+const cur=$('#cur');
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur.classList.toggle('h',!!e.target.closest('a,button,.pil'))});
+
+/* ---------- PORTAL (canvas) ---------- */
+function portal(){
+  const c=$('#portal');if(!c)return;const x=c.getContext('2d');let w,h,t=0,mx=0,my=0,raf,alive=true;
+  const P=[...Array(70)].map(()=>({a:Math.random()*6.28,r:Math.random(),s:.2+Math.random()}));
+  const rs=()=>{const d=devicePixelRatio||1;w=c.width=c.clientWidth*d;h=c.height=c.clientHeight*d};rs();
+  const mv=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const q=$('#coord');if(q)q.textContent=`X ${mx.toFixed(2)} / Y ${my.toFixed(2)}`};
+  addEventListener('pointermove',mv);addEventListener('resize',rs);
+  function draw(){
+    if(!alive)return;x.clearRect(0,0,w,h);const cx=w/2+mx*w*.06,cy=h/2+my*h*.06,R=w*.4;
+    for(let i=0;i<14;i++){const k=(i+t*.3%1)/14,r=R*(1-k*.92),a=1-k;
+      x.save();x.translate(cx,cy);x.rotate(t*.15*(i%2?1:-1)+i*.2);
+      x.strokeStyle=i%3?`rgba(146,116,255,${.15+a*.7})`:`rgba(199,255,99,${.1+a*.5})`;x.lineWidth=(2+a*3)*devicePixelRatio;
+      x.beginPath();const n=i%2?6:4;for(let j=0;j<=n;j++){const g=j/n*6.283;x[j?'lineTo':'moveTo'](Math.cos(g)*r,Math.sin(g)*r)}x.stroke();x.restore()}
+    const gl=x.createRadialGradient(cx,cy,0,cx,cy,R*.3);gl.addColorStop(0,'rgba(199,255,99,.35)');gl.addColorStop(1,'transparent');x.fillStyle=gl;x.fillRect(0,0,w,h);
+    P.forEach(p=>{p.r+=.0015*p.s;if(p.r>1)p.r=0;const r=R*(1-p.r),g=p.a+t*.1;x.fillStyle=p.s>.8?'#FF7C9B':'#E8E7F0';x.fillRect(cx+Math.cos(g)*r*1.1,cy+Math.sin(g)*r*1.1,2*devicePixelRatio,2*devicePixelRatio)});
+    t+=reduce?0:.016;raf=requestAnimationFrame(draw)}
+  draw();stopPortal=()=>{alive=false;cancelAnimationFrame(raf);removeEventListener('pointermove',mv);removeEventListener('resize',rs)};
+}
+
+/* ---------- BOOT ---------- */
+(function(){
+  const b=$('#boot'),L=['INITIALISING ZUVVII NETWORK...','CONNECTING...','ACCESS GRANTED.'];let i=0,done=false;
+  const end=()=>{if(done)return;done=true;b.style.opacity=0;setTimeout(()=>b.remove(),500)};
+  $('#skip').onclick=end;route();
+  if(reduce||sessionStorage.getItem('zb')){return end()}
+  try{sessionStorage.setItem('zb',1)}catch(e){}
+  const n=()=>{if(done)return;$('#bt').textContent=L.slice(0,++i).join('\n');i<3?setTimeout(n,500):setTimeout(end,500)};n();
+})();
+</script>
+</body>
+</html>
